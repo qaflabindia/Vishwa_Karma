@@ -1,0 +1,9 @@
+{
+    "detected_intent": "Customer Retention for E-commerce",
+    "suggested_intents": [
+        "Improve customer retention for global retail",
+        "Optimize marketing spend for high-LTV users",
+        "Scale support operations for peak season"
+    ],
+    "context_summary": "User wants to address churn issues in their online store using AI-driven insights."
+}

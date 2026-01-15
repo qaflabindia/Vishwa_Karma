@@ -1,0 +1,33 @@
+{
+  "project": {
+    "id": 1,
+    "name": "BOGT",
+    "domain": "Retail",
+    "constraints": "",
+    "current_state": "PLAN_READY",
+    "confirmed_intent": "Option A: Enterprise Scale",
+    "is_macro": false,
+    "selected_sub_strategy": null,
+    "stakeholder": "Governance"
+  },
+  "matrix": {
+    "cells": [
+      {
+        "aspect": "Input",
+        "perspective": "Investor",
+        "statement": "Primary investors provide capital for infrastructure upgrades.",
+        "variable": "Who"
+      },
+      {
+        "aspect": "Process",
+        "perspective": "Business",
+        "statement": "Workflow optimization protocols are implemented across departments.",
+        "variable": "What"
+      }
+    ],
+    "stakeholder": "Operations",
+    "version": 7
+  },
+  "validation": null,
+  "plan": null
+}

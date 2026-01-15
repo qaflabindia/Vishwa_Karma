@@ -1,0 +1,18 @@
+{
+    "version": 1,
+    "stakeholder": "Operations",
+    "cells": [
+        {
+            "perspective": "Investor",
+            "variable": "Who",
+            "aspect": "Input",
+            "statement": "Primary investors provide capital for infrastructure upgrades."
+        },
+        {
+            "perspective": "Business",
+            "variable": "What",
+            "aspect": "Process",
+            "statement": "Workflow optimization protocols are implemented across departments."
+        }
+    ]
+}

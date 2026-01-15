@@ -1,0 +1,34 @@
+{
+    "cells": [
+        {
+            "perspective": "Investor",
+            "variable": "Who",
+            "aspect": "Input",
+            "statement": "Individual investors and venture capitalists."
+        },
+        {
+            "perspective": "Investor",
+            "variable": "What",
+            "aspect": "Process",
+            "statement": "Continuous market analysis and portfolio rebalancing."
+        },
+        {
+            "perspective": "Business",
+            "variable": "How",
+            "aspect": "Output",
+            "statement": "Scalable SaaS recurring revenue model."
+        },
+        {
+            "perspective": "Technology",
+            "variable": "Where",
+            "aspect": "Input",
+            "statement": "Cloud-native infrastructure (AWS/GCP)."
+        },
+        {
+            "perspective": "Operations",
+            "variable": "When",
+            "aspect": "Process",
+            "statement": "Agile sprints every two weeks."
+        }
+    ]
+}

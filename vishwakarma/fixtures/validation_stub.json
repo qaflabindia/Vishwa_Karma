@@ -1,0 +1,11 @@
+{
+    "score": 85,
+    "issues": [
+        {
+            "severity": "Medium",
+            "description": "Market Dynamics row lacks specific KPIs",
+            "suggestion": "Add revenue-per-customer targets."
+        }
+    ],
+    "consistency_check": "Pass"
+}

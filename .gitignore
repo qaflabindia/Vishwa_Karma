@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.pytest_cache/
+*.spec
+build/
+dist/
+.vishwakarma/

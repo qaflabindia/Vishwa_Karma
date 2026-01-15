@@ -1,0 +1,48 @@
+{
+    "epics": [
+        {
+            "id": "E1",
+            "title": "Infrastructure Foundation",
+            "stories": [
+                {
+                    "id": "S1.1",
+                    "title": "Setup basic server monitoring",
+                    "tasks": [
+                        {
+                            "id": "T1.1.1",
+                            "title": "Install Prometheus",
+                            "owner_role": "IT",
+                            "effort_bucket": "M",
+                            "dependencies": []
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "kpis": [
+        {
+            "name": "System Uptime",
+            "target": "99.9%",
+            "frequency": "Monthly",
+            "owner": "Operations"
+        }
+    ],
+    "risks": [
+        {
+            "risk": "Data Migration Delay",
+            "impact": "High",
+            "likelihood": "Medium",
+            "mitigation": "Parallel run for 2 weeks",
+            "owner": "IT"
+        }
+    ],
+    "roadmap": [
+        {
+            "bucket": "Now",
+            "item_type": "Epic",
+            "item_id": "E1",
+            "title": "Foundation Phase"
+        }
+    ]
+}

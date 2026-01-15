@@ -1,0 +1,9 @@
+{
+  "is_strategy": false,
+  "detected_intent": "Unknown context",
+  "suggested_intents": [
+    "I want to optimize supply chain costs for retail operations by 15% in Q3.",
+    "I want to increase customer retention for the SaaS platform by 20% through automated onboarding."
+  ],
+  "confidence": 0.8
+}

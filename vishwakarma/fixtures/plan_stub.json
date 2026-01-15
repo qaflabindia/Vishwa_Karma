@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "id": "ITEM-001",
+      "title": "Launch 'Buy 1 Get 2' promotional campaign",
+      "description": "Execute time-limited offer across all stores. Coordinate marketing materials, train staff, and set up POS tracking for the promotional period.",
+      "source_cell": {
+        "perspective": "Business",
+        "variable": "What",
+        "aspect": "Output"
+      },
+      "priority": "High",
+      "effort": 5,
+      "raci": {
+        "responsible": ["Marketing Team", "Store Operations"],
+        "accountable": ["CMO"],
+        "consulted": ["Finance", "IT"],
+        "informed": ["Board", "Regional Managers"]
+      }
+    },
+    {
+      "id": "ITEM-002",
+      "title": "Configure POS system for offer tracking",
+      "description": "Update point-of-sale systems to automatically apply the 'Buy 1 Get 2' discount and track redemption rates across all locations.",
+      "source_cell": {
+        "perspective": "Technology",
+        "variable": "How",
+        "aspect": "Process"
+      },
+      "priority": "High",
+      "effort": 8,
+      "raci": {
+        "responsible": ["IT Team"],
+        "accountable": ["CTO"],
+        "consulted": ["Operations", "Finance"],
+        "informed": ["Store Managers"]
+      }
+    },
+    {
+      "id": "ITEM-003",
+      "title": "Train store staff on promotion execution",
+      "description": "Conduct training sessions for all store employees on the promotion mechanics, customer communication, and POS system updates.",
+      "source_cell": {
+        "perspective": "Operations",
+        "variable": "Who",
+        "aspect": "Process"
+      },
+      "priority": "High",
+      "effort": 3,
+      "raci": {
+        "responsible": ["HR Team", "Training Department"],
+        "accountable": ["COO"],
+        "consulted": ["Marketing", "Operations"],
+        "informed": ["Store Managers"]
+      }
+    },
+    {
+      "id": "ITEM-004",
+      "title": "Allocate promotional budget and track spending",
+      "description": "Set aside dedicated funds for marketing materials, additional inventory, and promotional costs. Implement real-time budget tracking.",
+      "source_cell": {
+        "perspective": "Investor",
+        "variable": "What",
+        "aspect": "Input"
+      },
+      "priority": "High",
+      "effort": 2,
+      "raci": {
+        "responsible": ["Finance Team"],
+        "accountable": ["CFO"],
+        "consulted": ["Marketing", "Operations"],
+        "informed": ["Board", "Investors"]
+      }
+    },
+    {
+      "id": "ITEM-005",
+      "title": "Design and produce marketing materials",
+      "description": "Create in-store signage, digital ads, and social media content to promote the 'Buy 1 Get 2' offer to target customers.",
+      "source_cell": {
+        "perspective": "Business",
+        "variable": "How",
+        "aspect": "Input"
+      },
+      "priority": "Medium",
+      "effort": 5,
+      "raci": {
+        "responsible": ["Marketing Team", "Creative Agency"],
+        "accountable": ["CMO"],
+        "consulted": ["Brand Team"],
+        "informed": ["Sales Team"]
+      }
+    }
+  ]
+}

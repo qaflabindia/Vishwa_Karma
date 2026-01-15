@@ -1,0 +1,13 @@
+{
+    "is_valid": false,
+    "issues": [
+        {
+            "severity": "MEDIUM",
+            "perspective": "Business",
+            "variable": "What",
+            "aspect": "Output",
+            "problem": "Unclear success metric for output verification.",
+            "suggestion": "Add a specific % target for the output efficiency."
+        }
+    ]
+}
