@@ -1,7 +1,7 @@
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, 
     QPushButton, QLabel, QFormLayout, QMessageBox, QFrame, QComboBox,
-    QFileDialog, QStackedWidget
+    QFileDialog, QStackedWidget, QInputDialog
 )
 from vishwakarma.app.utils.vault import SecretVault
 from vishwakarma.app.services.google_auth_service import GoogleAuthService
@@ -11,10 +11,11 @@ import re
 import os
 
 class SettingsScreen(QWidget):
-    def __init__(self, vault: SecretVault, db_manager=None):
+    def __init__(self, vault: SecretVault, db_manager=None, on_factory_reset=None):
         super().__init__()
         self.vault = vault
         self.db_manager = db_manager
+        self.on_factory_reset = on_factory_reset
         self.auth_service = GoogleAuthService(self.vault)
         layout = QVBoxLayout(self)
         
@@ -286,14 +287,14 @@ class SettingsScreen(QWidget):
             return
         
         # Double confirmation
-        confirm_text = QMessageBox.question(
-            self,
-            "Final Confirmation",
-            "Type 'DELETE' to confirm factory reset:",
-            QMessageBox.Yes | QMessageBox.No
+        text, ok = QInputDialog.getText(
+            self, 
+            "Final Confirmation", 
+            "Type 'DELETE' to confirm factory reset:"
         )
         
-        if confirm_text == QMessageBox.No:
+        if not ok or text.strip() != "DELETE":
+            QMessageBox.information(self, "Cancelled", "Factory reset cancelled.\nYou must type DELETE exactly.")
             return
         
         if not self.db_manager:
@@ -301,30 +302,17 @@ class SettingsScreen(QWidget):
             return
         
         try:
-            # Get database connection
-            conn = self.db_manager.conn
-            cursor = conn.cursor()
-            
-            # Purge all tables
-            cursor.execute("DELETE FROM artifacts")
-            cursor.execute("DELETE FROM projects")
-            
-            # Reset auto-increment counters
-            cursor.execute("DELETE FROM sqlite_sequence WHERE name='projects'")
-            cursor.execute("DELETE FROM sqlite_sequence WHERE name='artifacts'")
-            
-            conn.commit()
+            self.db_manager.purge_all_data()
             
             QMessageBox.information(
                 self, 
                 "✅ Factory Reset Complete",
                 "All data has been purged.\n\n"
-                "The application will now restart with a clean slate.\n\n"
-                "Please restart the application."
+                "The application UI will now refresh."
             )
             
-            # Optionally, you could trigger an app restart here
-            # For now, just inform the user
+            if self.on_factory_reset:
+                self.on_factory_reset()
             
         except Exception as e:
             QMessageBox.critical(self, "Factory Reset Failed", f"Error purging database:\n{str(e)}")

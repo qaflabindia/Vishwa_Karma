@@ -80,7 +80,7 @@ class MainWindow(QMainWindow):
         self.screens["Matrix"] = MatrixScreen(self.db_manager, self.vault, self.on_matrix_generated, self.return_to_stakeholder)
         self.screens["Validation"] = ValidationScreen(self.db_manager, self.vault, self.on_validated)
         self.screens["Plan"] = PlanScreen(self.db_manager, self.vault, self.on_plan_generated)
-        self.screens["Settings"] = SettingsScreen(self.vault, self.db_manager)
+        self.screens["Settings"] = SettingsScreen(self.vault, self.db_manager, self.on_app_reset)
         
         for name in nav_items:
             self.stack.addWidget(self.screens[name])
@@ -97,6 +97,9 @@ class MainWindow(QMainWindow):
         self.stack.setCurrentIndex(index)
         
         # Refresh screens when navigating to them
+        if index == 0:  # Projects
+            self.screens["Projects"].refresh_projects()
+        
         if self.current_project:
             if index == 1:  # Dashboard
                 self.screens["Dashboard"].set_project(self.current_project)
@@ -104,6 +107,19 @@ class MainWindow(QMainWindow):
                 self.screens["Validation"].set_project(self.current_project)
             elif index == 8:  # Plan
                 self.screens["Plan"].set_project(self.current_project)
+
+    def on_app_reset(self):
+        """Handle full application reset state"""
+        self.current_project = None
+        self.screens["Projects"].refresh_projects()
+        
+        # Reset all logic/state in PhaseController implicitly by having no project
+        self.update_nav_state()
+        
+        # Go to Projects screen
+        self.nav_list.setCurrentRow(0)
+        
+        self.status.showMessage("Application has been factory reset.")
 
     def update_nav_state(self):
         # Initial lock: everything except Projects and Settings is disabled until a project is loaded

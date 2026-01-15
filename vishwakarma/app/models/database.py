@@ -145,3 +145,11 @@ class DatabaseManager:
         with sqlite3.connect(self.db_path) as conn:
             conn.execute("DELETE FROM artifacts WHERE project_id=?", (project_id,))
             conn.execute("DELETE FROM projects WHERE id=?", (project_id,))
+
+    def purge_all_data(self):
+        """Factory reset: Delete all projects and artifacts and reset sequences."""
+        with sqlite3.connect(self.db_path) as conn:
+            conn.execute("DELETE FROM artifacts")
+            conn.execute("DELETE FROM projects")
+            conn.execute("DELETE FROM sqlite_sequence WHERE name='projects'")
+            conn.execute("DELETE FROM sqlite_sequence WHERE name='artifacts'")
